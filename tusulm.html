@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gift - ANURAD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background-image: url('image/ai-generated-9709357_1920.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 50px;
+  user-select: none;
+}
+
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      background:
+        radial-gradient(1.5px 1.5px at 20% 30%, #fff8, transparent),
+        radial-gradient(2px 2px at 40% 60%, #a6d0ff77, transparent),
+        radial-gradient(1px 1px at 70% 80%, #d3e0ff55, transparent),
+        radial-gradient(1.5px 1.5px at 80% 20%, #b3c9df55, transparent),
+        radial-gradient(1px 1px at 90% 50%, #ccddff55, transparent);
+      animation: twinkle 12s ease-in-out infinite;
+      z-index: 0;
+    }
+    @keyframes twinkle {
+      0%, 100% {
+        background-position:
+          20% 30%,
+          40% 60%,
+          70% 80%,
+          80% 20%,
+          90% 50%;
+      }
+      50% {
+        background-position:
+          21% 32%,
+          38% 58%,
+          72% 78%,
+          79% 22%,
+          92% 52%;
+      }
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 300px;
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=300&q=80') no-repeat bottom center;
+      background-size: contain;
+      opacity: 0.1;
+      pointer-events: none;
+      z-index: 0;
+      filter: drop-shadow(0 0 6px #66ccff77);
+      animation: sway 10s ease-in-out infinite;
+    }
+    @keyframes sway {
+      0%, 100% { transform: translateX(-50%) rotate(0deg); }
+      50% { transform: translateX(-50%) rotate(1deg); }
+    }
+
+    .menu-btn {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      background: rgba(0, 255, 231, 0.15);
+      border-radius: 50%;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 8px #00c9ffcc;
+      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+      z-index: 1000;
+      user-select: none;
+    }
+    .menu-btn:hover {
+      transform: rotate(90deg) scale(1.1);
+      background: rgba(0, 255, 231, 0.3);
+      box-shadow: 0 0 14px #00ffe5cc;
+    }
+    .menu-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: #66f8ffcc;
+    }
+
+    .profile-icon {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 1000;
+      animation: pulse 3s infinite ease-in-out;
+      cursor: pointer;
+    }
+    .profile-icon img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #66d1ffbb;
+      box-shadow: 0 0 10px #33aaffaa;
+      object-fit: cover;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .profile-icon:hover img {
+      transform: scale(1.1);
+      box-shadow: 0 0 16px #33ccffcc;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    header {
+      margin-top: 75px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      user-select: none;
+    }
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 50px;
+      color: #55f8ffcc;
+      letter-spacing: 12px;
+      text-shadow:
+        0 0 14px #33eeffaa,
+        0 0 28px #0099ffbb,
+        0 0 45px #00ccffbb;
+      animation: glowPulse 4s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%, 100% {
+        text-shadow:
+          0 0 14px #33eeffaa,
+          0 0 28px #0099ffbb,
+          0 0 45px #00ccffbb;
+        color: #55f8ffcc;
+      }
+      50% {
+        text-shadow:
+          0 0 20px #55ffffcc,
+          0 0 40px #33ccffcc,
+          0 0 65px #00e5ffcc;
+        color: #77ffffcc;
+      }
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-bottom: 50px;
+      position: relative;
+      z-index: 10;
+    }
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding: 30px 20px;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    .card {
+      background: linear-gradient(135deg, #0d3b71cc 0%, #145da0cc 100%);
+      border: 1.5px solid #00aaffcc;
+      border-radius: 18px;
+      box-shadow:
+        0 0 15px #0099ffbb,
+        inset 0 0 10px #0077ccbb;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      color: #b1d0ff;
+      font-weight: 600;
+      font-size: 15px;
+      position: relative;
+      user-select: none;
+    }
+    .card:hover {
+      transform: translateY(-12px) scale(1.05);
+      box-shadow:
+        0 0 30px #33ccffdd,
+        inset 0 0 20px #33aaffcc;
+      color: #ccf0ff;
+      animation: none;
+    }
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-bottom: 2px solid #0077cc88;
+      filter: drop-shadow(0 0 4px #00bfffbb);
+      transition: transform 0.3s ease, filter 0.3s ease;
+      border-radius: 0 0 14px 14px;
+      user-select: none;
+    }
+    .card:hover img {
+      transform: scale(1.08);
+      filter: drop-shadow(0 0 12px #00ccffdd);
+    }
+    .card p {
+      padding: 16px 12px;
+      text-shadow: 0 0 6px #0077cccc;
+    }
+
+    .home-panel {
+      position: fixed;
+      top: 60px;
+      left: -260px;
+      width: 240px;
+      height: calc(100vh - 60px);
+      background: linear-gradient(135deg, #002a5c 0%, #004a99 100%);
+      border-right: 3px solid #00e5ff;
+      box-shadow: 10px 0 30px rgba(0, 230, 255, 0.3);
+      border-radius: 0 20px 20px 0;
+      transition: left 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+      padding: 24px 20px;
+      z-index: 999;
+      font-weight: 600;
+      user-select: none;
+    }
+    .home-panel.active {
+      left: 0;
+      opacity: 1;
+    }
+    .home-panel ul {
+      list-style: none;
+      margin-top: 14px;
+    }
+    .home-panel ul li {
+      margin: 24px 0;
+    }
+    .home-panel ul li a {
+      color: #00f5ff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 18px;
+      padding-left: 10px;
+      display: block;
+      border-radius: 6px;
+      transition: background-color 0.3s ease, padding-left 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+    .home-panel ul li a:hover {
+      color: #fff;
+      background: #00f5ff44;
+      padding-left: 20px;
+      box-shadow: 0 0 16px #00f5ffcc;
+    }
+
+    @media (max-width: 992px) {
+      .card-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      .card-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      header h1 {
+        font-size: 40px;
+      }
+    }
+    @media (max-width: 480px) {
+      .card-container {
+        grid-template-columns: 1fr;
+      }
+      .menu-btn, .profile-icon {
+        top: 12px;
+        width: 34px; height: 34px;
+      }
+      header h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="menu-btn" id="menu-btn" aria-label="Цэс онгойлгох" title="Цэс онгойлгох">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="5" r="2" />
+      <circle cx="12" cy="12" r="2" />
+      <circle cx="12" cy="19" r="2" />
+    </svg>
+  </button>
+
+  <div class="profile-icon" title="Хувийн зураг" tabindex="0" role="img" aria-label="Хувийн зураг">
+    <img src="image/loho - Copy.jfif" alt="Хувийн зураг" />
+  </div>
+
+  <nav class="home-panel" id="home-panel" aria-label="Хажуугийн цэс">
+    <ul>
+      <li>БИДНИЙ ЗОРИЛГО</li>
+      <li><a href="settings.html">Хүүхдүүдийн анхаарал төвлөрөл сурлагын түвшин ой тогтоолтыг сайжруулж 
+төсөөлөх буюу сэтгэн бодох шинийг санаачилж сурах чадвартай болох
+зөв хандлага төлөвшилтэй болгон хөгжүүлэх зорилготой.</a></li>
+    </ul>
+  </nav>
+  <header>
+    <h1>ANURAD</h1>
+  </header>
+
+  <main>
+    <section class="card-container" aria-label="Тоглоомын сонголтууд">
+      <article class="card" onclick="location.href='aimg.html'" tabindex="0" role="button" aria-label="Газрын зураг тоглоом">
+        <img src="image/a2e5e20a-9ba4-4494-ba8f-a3eda18181a5.jfif" alt="Газрын зураг тоглоомын зураг" />
+        <p>Газрын зураг</p>
+      </article>
+
+      <article class="card" onclick="location.href='too.html'" tabindex="0" role="button" aria-label="Хуруундай тоглоом">
+        <img src="image/526726201_1013819050701064_2764749902079000754_n.png" alt="Хуруундай тоглоомын зураг" />
+        <p>Хуруундайн</p>
+      </article>
+
+      <article class="card" onclick="location.href='game.html'" tabindex="0" role="button" aria-label="Амьтны тоглоом">
+        <img src="image/527085761_985678496932122_9150264764089105165_n.png" alt="Амьтны тоглоомын зураг" />
+        <p>Memory</p>
+      </article>
+
+      <article class="card" onclick="location.href='tsaraitaitogloom.html'" tabindex="0" role="button" aria-label="Цараатай тоглоом">
+        <img src="image/528702986_1272776211184151_2683352987038434140_n.png" alt="Цараатай тоглоомын зураг" />
+        <p>Memory 2</p>
+      </article>
+
+      <article class="card" onclick="location.href='bod.html'" tabindex="0" role="button" aria-label="Тоо бодох тоглоом">
+        <img src="image/527856201_1472376934053925_5950849957035883202_n.png" alt="Тоо бодох тоглоомын зураг" />
+        <p>Тоо бодох</p>
+      </article>
+
+      <article class="card" onclick="location.href='yubolchiw.html'" tabindex="0" role="button" aria-label="Тоглоом 6">
+        <img src="image/528313854_1974758203287476_4089420086871889312_n.png" alt="Тоглоом 6 зураг" />
+        <p>Quiz</p>
+      </article>
+
+      <article class="card" onclick="location.href='vlger.html'" tabindex="0" role="button" aria-label="Үлгэр тоглоом">
+        <img src="image/528822709_1308831857586845_6578092389513222180_n.png" alt="Үлгэр тоглоомын зураг" />
+        <p>Үлгэр</p>
+      </article>
+
+      <article class="card" onclick="location.href='vil.html'" tabindex="0" role="button" aria-label="Тоглоом 8 ">
+        <img src="image/526766082_24293026717025060_7476795048610384644_n.png" alt="Тоглоом 8 зураг" />
+        <p>Бяцхан сайн үйлс</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const homePanel = document.getElementById('home-panel');
+
+    menuBtn.addEventListener('click', () => {
+      homePanel.classList.toggle('active');
+    });
+
+    menuBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        homePanel.classList.toggle('active');
+      }
+    });
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.click();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

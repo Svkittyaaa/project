@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>Хуруундаа Бод!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+  body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background-image: url('image/ai-generated-9709357_1920.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 50px;
+    user-select: none;
+  }
+
+  .home-link {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #2c3e50;
+    padding: 10px 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: background-color 0.3s, color 0.3s;
+    z-index: 1000;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+  }
+  .home-link:hover {
+    background: #2ecc71;
+    color: white;
+    box-shadow: 0 6px 18px rgba(46, 204, 113, 0.6);
+  }
+  .home-link:active {
+    background: #27ae60;
+    box-shadow: 0 2px 6px rgba(39, 174, 96, 0.8);
+  }
+
+  .container {
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    z-index: 10;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 32px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  /* Шат сонгох хэсэг */
+  #stageSelect {
+    margin-top: 10px;
+    font-size: 18px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 2px solid #3498db;
+    background-color: white;
+    font-weight: 600;
+    color: #2c3e50;
+    cursor: pointer;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    min-width: 240px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image:
+      linear-gradient(45deg, transparent 50%, #3498db 50%),
+      linear-gradient(135deg, #3498db 50%, transparent 50%),
+      linear-gradient(to right, #ccc, #ccc);
+    background-position:
+      calc(100% - 20px) calc(1em + 2px),
+      calc(100% - 15px) calc(1em + 2px),
+      calc(100% - 25px) 0.5em;
+    background-size: 5px 5px, 5px 5px, 1px 1.5em;
+    background-repeat: no-repeat;
+  }
+  #stageSelect:hover {
+    border-color: #2980b9;
+    box-shadow: 0 0 8px #2980b9;
+  }
+  #stageSelect:focus {
+    outline: none;
+    border-color: #21689b;
+    box-shadow: 0 0 10px #21689b;
+  }
+
+  /* Том цагаан тооны стиль (зураг шиг) */
+  #number {
+    font-size: 110px;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 30px 0;
+    text-shadow:
+      0 0 8px #fff,
+      0 0 15px #f0f8ff,
+      0 0 20px #87cefa,
+      0 0 30px #4682b4,
+      0 0 40px #1e90ff,
+      0 0 50px #104e8b;
+    filter: drop-shadow(0 0 6px #87cefa);
+    transform-style: preserve-3d;
+    letter-spacing: 10px;
+    /* animation handled by .animate */
+  }
+
+  @keyframes jumpFade {
+    0% {
+      transform: translateY(0) scale(0.85);
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(-30px) scale(1.5);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-80px) scale(0);
+      opacity: 0;
+    }
+  }
+
+  #number.animate {
+    animation: jumpFade 0.6s forwards;
+  }
+
+  .btn {
+    font-size: 18px;
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+  }
+
+  #startBtn {
+    background: linear-gradient(to right, #27ae60, #2ecc71);
+    color: white;
+  }
+
+  #startBtn:hover {
+    background: linear-gradient(to right, #219150, #27ae60);
+  }
+
+  #submitBtn {
+    background: linear-gradient(to right, #2980b9, #3498db);
+    color: white;
+  }
+
+  #submitBtn:hover {
+    background: linear-gradient(to right, #21689b, #2980b9);
+  }
+
+  #timerSelect {
+    font-size: 16px;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-left: 10px;
+  }
+
+  #answerSection {
+    margin-top: 30px;
+  }
+
+  input[type="number"] {
+    font-size: 18px;
+    padding: 10px;
+    width: 160px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-right: 10px;
+  }
+
+  #result {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  @media (max-width: 600px) {
+    #number {
+      font-size: 60px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      width: 100%;
+    }
+
+    #answerSection {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #stageSelect {
+      min-width: 100%;
+      font-size: 16px;
+    }
+  }
+  </style>
+</head>
+<body>
+  <a href="tusulm.html" class="home-link">← Буцах</a>
+
+  <div class="container">
+    <h1>Хуруундайн!</h1>
+
+    <div>
+      <label for="timerSelect">Тоо хэдэн секунд тутамд гарах вэ?</label>
+      <select id="timerSelect">
+        <option value="250">0.25 сек</option>
+        <option value="500">0.5 сек</option>
+        <option value="1000" selected>1 сек</option>
+        <option value="1500">1.5 сек</option>
+        <option value="2000">2 сек</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="stageSelect" style="font-weight:bold; margin-top: 20px; display: block;">🔢 Төвшинг сонгох:</label>
+      <select id="stageSelect" aria-label="Төвшинг сонгох">
+        <option value="1">1-р үе (Зөвхөн 1 оронтой тоонууд)</option>
+        <option value="2">2-р үе (1 болон 2 оронтой холимог)</option>
+        <option value="3">3-р үе (Зөвхөн 2 оронтой тоонууд)</option>
+      </select>
+    </div>
+
+    <div id="number">?</div>
+
+    <button id="startBtn" class="btn">Эхлэх</button>
+
+    <div id="answerSection" style="display:none;">
+      <input type="number" id="userAnswer" placeholder="Нийлбэр хэд вэ?">
+      <button id="submitBtn" class="btn">Хариу шалгах</button>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const numberDiv = document.getElementById('number');
+    const startBtn = document.getElementById('startBtn');
+    const answerSection = document.getElementById('answerSection');
+    const userAnswer = document.getElementById('userAnswer');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultDiv = document.getElementById('result');
+    const timerSelect = document.getElementById('timerSelect');
+    const stageSelect = document.getElementById('stageSelect');
+
+    let numbers = [];
+    let currentIndex = 0;
+    let interval;
+    let isRunning = false;
+    const maxNumbers = 10;
+
+    function getRandomDigit(stage) {
+      if (stage === 1) {
+        return Math.floor(Math.random() * 9) + 1;
+      } else if (stage === 2) {
+        return Math.random() < 0.5
+          ? Math.floor(Math.random() * 9) + 1
+          : Math.floor(Math.random() * 90) + 10;
+      } else if (stage === 3) {
+        return Math.floor(Math.random() * 90) + 10;
+      }
+    }
+
+    function showNextNumber() {
+      if (currentIndex >= maxNumbers) {
+        stopGame();
+        return;
+      }
+
+      const num = getRandomDigit(parseInt(stageSelect.value));
+      numbers.push(num);
+      numberDiv.textContent = num;
+
+      numberDiv.classList.remove("animate");
+      void numberDiv.offsetWidth; // force reflow
+      numberDiv.classList.add("animate");
+
+      currentIndex++;
+    }
+
+    function startGame() {
+      numbers = [];
+      currentIndex = 0;
+      resultDiv.textContent = "";
+      userAnswer.value = "";
+      answerSection.style.display = 'none';
+      numberDiv.textContent = "?";
+
+      const intervalTime = parseInt(timerSelect.value);
+      interval = setInterval(showNextNumber, intervalTime);
+      isRunning = true;
+      startBtn.textContent = "Зогсоох";
+      startBtn.style.background = "linear-gradient(to right, #c0392b, #e74c3c)";
+    }
+
+    function stopGame() {
+      clearInterval(interval);
+      numberDiv.textContent = "?";
+      answerSection.style.display = 'block';
+      isRunning = false;
+      startBtn.textContent = "Эхлэх";
+      startBtn.style.background = "linear-gradient(to right, #27ae60, #2ecc71)";
+    }
+
+    startBtn.addEventListener('click', () => {
+      if (!isRunning) {
+        startGame();
+      } else {
+        stopGame();
+      }
+    });
+
+    submitBtn.addEventListener('click', () => {
+      const correctSum = numbers.reduce((a, b) => a + b, 0);
+      const userSum = parseInt(userAnswer.value);
+
+      if (userSum === correctSum) {
+        resultDiv.textContent = `Зөв! Нийлбэр нь ${correctSum} байсан.`;
+        resultDiv.style.color = "#27ae60";
+      } else {
+        resultDiv.textContent = `Буруу. Зөв хариу нь ${correctSum} байсан.`;
+        resultDiv.style.color = "#c0392b";
+      }
+    });
+  </script>
+</body>
+</html>

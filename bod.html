@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Тоо бодогч — Үржих/Хуваах/Нэмэх/Хасах (60s)</title>
+  <style>
+    :root{
+      --bg:#041027; --panel:#071a2a; --card:#0f2a3a; --accent:#7c3aed; --text:#e6f0ff;
+      --muted:#9fb4d8;
+      --correct-bg: rgba(34,197,94,0.12);
+      --wrong-bg: rgba(220,38,38,0.12);
+    }
+    *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial}
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background-image: url('image/ai-generated-9709357_1920.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 50px; /* footer-ийн зай */
+      user-select: none;
+      background: linear-gradient(180deg,#021426,#05243a);
+      color: var(--text);
+      padding: 20px;
+      justify-content: center;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 920px; 
+      padding-bottom: 50px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 0; 
+      flex-grow: 1; 
+      text-align: center;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center; 
+      z-index: 10;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Алтлаг шаргал товч, input, select хэв маяг */
+    button, select, input.answer {
+      background: linear-gradient(135deg, #FFD54F, #FFB300);
+      border: 1px solid #FFA000;
+      color: #4E342E;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 8px 12px;
+      box-shadow: 0 4px 6px rgba(255, 183, 0, 0.5);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+    button:disabled, select:disabled, input.answer:disabled {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.05);
+      color: var(--text);
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    button:hover:not(:disabled), select:hover:not(:disabled), input.answer:focus:not(:disabled) {
+      background: linear-gradient(135deg, #FFB300, #FFD54F);
+      box-shadow: 0 6px 10px rgba(255, 193, 7, 0.8);
+      outline: none;
+      color: #3E2723;
+    }
+
+    /* Жижиг товчнуудын онцгой стиль */
+    .small {
+      font-weight: 700;
+      background: linear-gradient(135deg, #FFCA28, #FFA000);
+      border: 1px solid #FF8F00;
+      color: #5D4037;
+      box-shadow: 0 2px 4px rgba(255, 167, 38, 0.6);
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+    .small:hover {
+      background: linear-gradient(135deg, #FFA000, #FFCA28);
+      box-shadow: 0 3px 7px rgba(255, 180, 0, 0.8);
+      color: #3E2723;
+    }
+    .small:disabled {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.05);
+      color: var(--text);
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Буцах товч */
+    #backBtn {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background: linear-gradient(135deg, #FFD54F, #FFB300);
+      border: 1px solid #FFA000;
+      color: #4E342E;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      z-index: 1000;
+      display: none;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+    #backBtn:hover {
+      background: linear-gradient(135deg, #FFB300, #FFD54F);
+      box-shadow: 0 6px 10px rgba(255, 193, 7, 0.8);
+      color: #3E2723;
+    }
+
+    /* Тоглоомын үндсэн хэсэг */
+    .game {
+      background: linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      max-width: 100%;
+    }
+
+    .top {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.02);
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      min-width: 80px;
+      text-align: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    .question-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 18px;
+      border-radius: 10px;
+      background: linear-gradient(180deg,rgba(255,255,255,0.01),rgba(255,255,255,0.02));
+      min-height: 170px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .question {
+      font-size: 36px;
+      font-weight: 800;
+      color: #fff;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    input.answer {
+      padding: 10px 14px;
+      font-size: 18px;
+      border-radius: 10px;
+      width: 180px;
+      text-align: center;
+      background: linear-gradient(135deg, #FFF8E1, #FFECB3);
+      border: 1px solid #FFD54F;
+      color: #6D4C41;
+      font-weight: 700;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+    input.answer:focus {
+      background: linear-gradient(135deg, #FFECB3, #FFF8E1);
+      border-color: #FFA000;
+      box-shadow: 0 0 8px #FFD54F;
+      outline: none;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .msg {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: rgba(124,58,237,0.12);
+      color: #fff;
+      display: none;
+      min-height: 30px;
+      font-weight: 700;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    .end-popup {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%);
+      background: var(--panel);
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(2,6,23,0.6);
+      display: none;
+      min-width: 280px;
+      max-width: 90%;
+      color: var(--text);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+    .end-popup h2 {
+      margin: 0 0 8px 0;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      width: auto;
+      background: var(--panel);
+      padding: 12px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+      border-top-left-radius: 12px;
+      z-index: 100;
+      user-select: none;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    a.home-link {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      color: #FFD54F;
+      font-weight: 700;
+      text-decoration: none;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      font-size: 16px;
+      z-index: 1000;
+      user-select: none;
+      background: rgba(0,0,0,0.3);
+      padding: 6px 12px;
+      border-radius: 10px;
+      transition: background-color 0.3s ease;
+    }
+    a.home-link:hover {
+      background: rgba(0,0,0,0.6);
+    }
+
+    @media (max-width:600px){ 
+      .question {
+        font-size: 26px;
+      } 
+      input.answer {
+        width: 120px;
+      } 
+      .controls {
+        flex-wrap: wrap;
+      }
+      .input-row {
+        flex-direction: column;
+      }
+      .actions {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="tusulm.html" class="home-link" aria-label="Буцах нүүр хуудас руу">← Буцах</a>
+
+  <div class="wrap">
+    <header>
+      <h1>Тоо бодогч — <span id="totalTimeLabel">60 секунд</span> (× ÷ + −)</h1>
+      <div class="controls">
+        <label for="difficulty">Түвшин:
+          <select id="difficulty" aria-label="Түвшин сонгох">
+            <option value="easy">Хялбар</option>
+            <option value="medium" selected>Дунд</option>
+            <option value="hard">Хэцүү</option>
+          </select>
+        </label>
+        <label for="totalTime">Нийт цаг:
+          <select id="totalTime" aria-label="Нийт цаг сонгох">
+            <option value="30">30 секунд</option>
+            <option value="60" selected>60 секунд</option>
+            <option value="90">90 секунд</option>
+          </select>
+        </label>
+        <button id="startBtn" aria-live="polite">Эхлэх</button>
+      </div>
+    </header>
+
+    <div class="game" role="main" aria-label="Тоглоомын хэсэг">
+      <div class="top" role="region" aria-label="Статистик мэдээлэл">
+        <div class="stats" role="list">
+          <div class="stat" role="listitem">Цаг: <strong id="timeDisplay">01:00</strong></div>
+          <div class="stat" role="listitem">Асуулт: <strong id="qCount">0</strong></div>
+          <div class="stat" role="listitem">Оноо: <strong id="score">0</strong></div>
+          <div class="stat" role="listitem">Зөв: <strong id="correct">0</strong> · Буруу: <strong id="wrong">0</strong></div>
+        </div>
+        <div class="stat" aria-live="polite">Түвшин: <span id="curDiff">Дунд</span></div>
+      </div>
+
+      <div class="question-area">
+        <div class="question" id="question" aria-live="polite" aria-atomic="true">Эхлэх товч дарж тоглоом эхлүүлэх</div>
+        <div class="sub" id="hint">Үйлдэл: + - × ÷ (хуваахтай үед үр дүн бүхэл тоо байх)</div>
+        <div class="input-row">
+          <input id="answerInput" class="answer" type="number" placeholder="Хариуг оруул" disabled aria-label="Хариуг оруулах"/>
+          <button id="submitBtn" class="small" disabled>Шалгах</button>
+          <button id="skipBtn" class="small" disabled>Алгасах (-1)</button>
+          <button id="showBtn" class="small" disabled>Харуулах</button>
+        </div>
+        <div class="actions">
+          <button id="rulesBtn" class="small" title="Тоглоомын дүрэм">Дүрэм</button>
+        </div>
+        <div id="message" class="msg" role="alert" aria-live="assertive"></div>
+      </div>
+
+      <footer>Дүрэм: Зөв = оноо нэмнэ (түвшнээс хамаарна). Буруу эсвэл Алгасах = -1 оноо. Хуваах асуулт бүрт бүхэл хариу гарна.</footer>
+    </div>
+  </div>
+
+  <!-- Буцах товч -->
+  <button id="backBtn" aria-label="Буцах">Буцах</button>
+
+  <div class="end-popup" id="endPopup" role="dialog" aria-modal="true" aria-labelledby="endTitle" tabindex="-1">
+    <h2 id="endTitle">Тоглоом дууслаа</h2>
+    <div id="endSummary"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+      <button id="playAgain" class="small" aria-label="Дахин тоглох">Дахин тоглох</button>
+      <button id="closeEnd" class="small" aria-label="Тоглоомын дэлгэцийг хаах">Хаах</button>
+    </div>
+  </div>
+
+<script>
+  // DOM elements
+  const startBtn = document.getElementById('startBtn');
+  const difficulty = document.getElementById('difficulty');
+  const totalTimeSel = document.getElementById('totalTime');
+  const totalTimeLabel = document.getElementById('totalTimeLabel');
+  const timeDisplay = document.getElementById('timeDisplay');
+  const qCountEl = document.getElementById('qCount');
+  const scoreEl = document.getElementById('score');
+  const correctEl = document.getElementById('correct');
+  const wrongEl = document.getElementById('wrong');
+  const curDiffEl = document.getElementById('curDiff');
+
+  const questionEl = document.getElementById('question');
+  const hintEl = document.getElementById('hint');
+  const answerInput = document.getElementById('answerInput');
+  const submitBtn = document.getElementById('submitBtn');
+  const skipBtn = document.getElementById('skipBtn');
+  const showBtn = document.getElementById('showBtn');
+  const message = document.getElementById('message');
+
+  const endPopup = document.getElementById('endPopup');
+  const endSummary = document.getElementById('endSummary');
+  const playAgain = document.getElementById('playAgain');
+  const closeEnd = document.getElementById('closeEnd');
+  const rulesBtn = document.getElementById('rulesBtn');
+
+  const backBtn = document.getElementById('backBtn');
+
+  // Game state variables
+  let totalSeconds = 60;
+  let timerInterval = null;
+  let running = false;
+  let currentAnswer = null;
+  let qCount = 0;
+  let score = 0;
+  let correct = 0;
+  let wrong = 0;
+
+  // Difficulty config function
+  function getSettings(diff) {
+    if (diff === 'easy') return { min: 1, max: 10, ops: ['+', '-', '*', '/'], points: 1, label: 'Хялбар' };
+    if (diff === 'medium') return { min: 1, max: 50, ops: ['+', '-', '*', '/'], points: 2, label: 'Дунд' };
+    return { min: 1, max: 200, ops: ['+', '-', '*', '/'], points: 3, label: 'Хэцүү' };
+  }
+
+  // Format seconds as MM:SS
+  function formatTime(seconds) {
+    const mm = String(Math.floor(seconds / 60)).padStart(2, '0');
+    const ss = String(seconds % 60).padStart(2, '0');
+    return `${mm}:${ss}`;
+  }
+
+  // Generate a question
+  function generateQuestion() {
+    const settings = getSettings(difficulty.value);
+    const op = settings.ops[Math.floor(Math.random() * settings.ops.length)];
+    let a, b, questionStr, answer;
+
+    if (op === '+') {
+      a = randomInt(settings.min, settings.max);
+      b = randomInt(settings.min, settings.max);
+      answer = a + b;
+      questionStr = `${a} + ${b}`;
+    } else if (op === '-') {
+      a = randomInt(settings.min, settings.max);
+      b = randomInt(settings.min, a); // to avoid negative result
+      answer = a - b;
+      questionStr = `${a} - ${b}`;
+    } else if (op === '*') {
+      a = randomInt(1, Math.min(15, settings.max));
+      b = randomInt(1, Math.min(15, settings.max));
+      answer = a * b;
+      questionStr = `${a} × ${b}`;
+    } else if (op === '/') {
+      b = randomInt(1, Math.min(15, settings.max));
+      answer = randomInt(1, Math.min(15, settings.max));
+      a = b * answer;
+      questionStr = `${a} ÷ ${b}`;
+    }
+
+    currentAnswer = answer;
+    questionEl.textContent = questionStr;
+    answerInput.value = '';
+    answerInput.disabled = false;
+    submitBtn.disabled = false;
+    skipBtn.disabled = false;
+    showBtn.disabled = false;
+    message.style.display = 'none';
+    answerInput.focus();
+  }
+
+  // Random int between min and max inclusive
+  function randomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  // Update time display
+  function updateTimeDisplay() {
+    timeDisplay.textContent = formatTime(totalSeconds);
+  }
+
+  // Start game
+  function startGame() {
+    if (running) return;
+    totalSeconds = parseInt(totalTimeSel.value);
+    updateTimeDisplay();
+    qCount = 0;
+    score = 0;
+    correct = 0;
+    wrong = 0;
+    qCountEl.textContent = qCount;
+    scoreEl.textContent = score;
+    correctEl.textContent = correct;
+    wrongEl.textContent = wrong;
+    curDiffEl.textContent = getSettings(difficulty.value).label;
+    startBtn.disabled = true;
+    difficulty.disabled = true;
+    totalTimeSel.disabled = true;
+    backBtn.style.display = 'block';
+
+    running = true;
+    generateQuestion();
+
+    timerInterval = setInterval(() => {
+      totalSeconds--;
+      updateTimeDisplay();
+      if (totalSeconds <= 0) {
+        endGame();
+      }
+    }, 1000);
+  }
+
+  // Check answer
+  function checkAnswer() {
+    if (!running) return;
+    let userAnswer = answerInput.value.trim();
+    if (userAnswer === '') {
+      showMessage('Хариуг оруулна уу');
+      return;
+    }
+    userAnswer = Number(userAnswer);
+    qCount++;
+    qCountEl.textContent = qCount;
+
+    if (userAnswer === currentAnswer) {
+      correct++;
+      score += getSettings(difficulty.value).points;
+      correctEl.textContent = correct;
+      scoreEl.textContent = score;
+      showMessage('Зөв!', true);
+    } else {
+      wrong++;
+      score = Math.max(0, score - 1);
+      wrongEl.textContent = wrong;
+      scoreEl.textContent = score;
+      showMessage(`Буруу! Зөв хариу: ${currentAnswer}`);
+    }
+    generateQuestion();
+  }
+
+  // Skip question
+  function skipQuestion() {
+    if (!running) return;
+    qCount++;
+    wrong++;
+    score = Math.max(0, score - 1);
+    qCountEl.textContent = qCount;
+    wrongEl.textContent = wrong;
+    scoreEl.textContent = score;
+    showMessage(`Асуултыг алгаслаа. Зөв хариу: ${currentAnswer}`);
+    generateQuestion();
+  }
+
+  // Show answer
+  function showAnswer() {
+    if (!running) return;
+    showMessage(`Зөв хариу: ${currentAnswer}`);
+  }
+
+  // Show message
+  function showMessage(text, correct=false) {
+    message.textContent = text;
+    message.style.display = 'block';
+    message.style.backgroundColor = correct ? 'rgba(34,197,94,0.15)' : 'rgba(220,38,38,0.15)';
+    setTimeout(() => {
+      message.style.display = 'none';
+    }, 2500);
+  }
+
+  // End game
+  function endGame() {
+    running = false;
+    clearInterval(timerInterval);
+    answerInput.disabled = true;
+    submitBtn.disabled = true;
+    skipBtn.disabled = true;
+    showBtn.disabled = true;
+    startBtn.disabled = false;
+    difficulty.disabled = false;
+    totalTimeSel.disabled = false;
+    backBtn.style.display = 'none';
+
+    endSummary.innerHTML = `
+      <p>Нийт асуулт: <strong>${qCount}</strong></p>
+      <p>Зөв хариулт: <strong>${correct}</strong></p>
+      <p>Буруу хариулт: <strong>${wrong}</strong></p>
+      <p>Нийт оноо: <strong>${score}</strong></p>
+    `;
+    endPopup.style.display = 'block';
+    endPopup.focus();
+    questionEl.textContent = 'Тоглоом дууслаа!';
+  }
+
+  // Close end popup
+  function closeEndPopup() {
+    endPopup.style.display = 'none';
+    questionEl.textContent = 'Эхлэх товч дарж тоглоом эхлүүлэх';
+    message.style.display = 'none';
+  }
+
+  // Show rules alert
+  function showRules() {
+    alert(`Тоглоомын дүрэм:\n
+- Зөв хариулт = оноо нэмнэ (түвшнээс хамаарна).\n
+- Буруу хариулт эсвэл Алгасах = -1 оноо.\n
+- Хуваах асуулт бүрт бүхэл хариу гарна.\n
+- Цаг дуусахад тоглоом төгснө.`);
+  }
+
+  // Event listeners
+  startBtn.addEventListener('click', startGame);
+  submitBtn.addEventListener('click', checkAnswer);
+  skipBtn.addEventListener('click', skipQuestion);
+  showBtn.addEventListener('click', showAnswer);
+  playAgain.addEventListener('click', () => {
+    closeEndPopup();
+    startGame();
+  });
+  closeEnd.addEventListener('click', closeEndPopup);
+  rulesBtn.addEventListener('click', showRules);
+  backBtn.addEventListener('click', () => {
+    if (confirm('Тоглоом дуусгах уу?')) {
+      endGame();
+      closeEndPopup();
+      // Та энд нүүр хуудсанд буцах замыг өөрчилж болно
+      window.location.href = "tusulm.html";
+    }
+  });
+
+  // Update total time label when selection changes
+  totalTimeSel.addEventListener('change', () => {
+    totalTimeLabel.textContent = totalTimeSel.value + ' секунд';
+  });
+
+  // Allow pressing Enter in input to submit answer
+  answerInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !submitBtn.disabled) {
+      checkAnswer();
+    }
+  });
+</script>
+</body>
+</html>

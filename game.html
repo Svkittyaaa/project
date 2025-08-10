@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Монголын ховордсон амьтдыг хос болгоорой</title>
+  <style>
+   body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background-image: url('image/ai-generated-9709357_1920.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 50px;
+    user-select: none;
+    position: relative;
+    color: white;
+    overflow-x: hidden;
+  }
+
+    h1 {
+      margin-top: 80px;
+      color: #eff0f5;
+      text-shadow: 1px 1px 2px #000;
+    }
+    .controls {
+      margin: 15px;
+    }
+    .controls button {
+      padding: 10px 15px;
+      margin: 3px;
+      border: none;
+      border-radius: 5px;
+      background-color: #c8c7d8;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .controls button.active {
+      background-color: #7a6bca;
+      transform: scale(1.1);
+    }
+    #board {
+      display: grid;
+      gap: 10px;
+      justify-content: center;
+      margin: 20px auto;
+      max-width: 90vw;
+    }
+    .card {
+      width: 80px;
+      height: 80px;
+      background-color: #fff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      perspective: 1000px;
+      position: relative;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      backface-visibility: hidden;
+    }
+    .card-front {
+      background-color: #9f97c981;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: white;
+    }
+    .card-back {
+      background-color: white;
+      transform: rotateY(180deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-back img {
+      max-width: 70px;
+      max-height: 70px;
+      border-radius: 8px;
+      user-select: none;
+    }
+    #message {
+      font-size: 20px;
+      margin-top: 10px;
+      color: #ddeaf1;
+      text-shadow: 1px 1px 2px #000;
+    }
+    button#restartBtn {
+      padding: 10px 20px;
+      background-color: #a5b8d47c;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    .back-button {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background-color: #dbc9c9;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      transition: background 0.2s;
+      user-select: none;
+    }
+    .back-button:hover {
+      background-color: #f0e8e8;
+      color: #000;
+    }
+    #newGameBtn {
+      position: absolute;
+      top: 60px;
+      left: 15px;
+      background-color: #7368af;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 14px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      user-select: none;
+    }
+    #newGameBtn:hover {
+      background-color: #adaacf79;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="tusulm.html" class="back-button">← Буцах</a>
+  <h1>МОНГОЛЫН ХОВОРДСОН АМЬТАДЫГ ХОС БОЛГООРОЙ</h1>
+
+  <div class="controls">
+    <button data-grid="4" class="active">(4x4)</button>
+    <button data-grid="6">(6x6)</button>
+    <button data-grid="8">(8x8)</button>
+  </div>
+
+  <div id="board"></div>
+
+  <div id="message"></div>
+
+  <button id="restartBtn" disabled>🔄 Дахин эхлүүлэх</button>
+
+  <script>
+    const animals = [
+      "img2/1e435e7e-42c2-41e1-bcb0-85c1c7260d7a.jfif", "img2/533495cb-8d35-4fd7-8be0-82e90f220410.jfif", "img2/eshuvuuu.jpg", "img2/gol.jfif4.jpg", "img2/irves.jpg",
+      "img2/4b1cb843-eb0f-4da8-9913-afd354df60d5.jfif", "img2/60566112-a6cb-4b25-aa41-25c660716ada.jfif", "img2/f3e22055-6982-46fb-93e4-fb75b293794a.jfif", "img2/kangaroo.jpg", "img2/mazaalai.jpg",
+      "img2/4e7a75e0-849b-4a67-b974-9b6514e16843.jfif", "img2/a1ee835c-ffe8-4997-8c43-7f1103fc4f30.jfif", "img2/f2677913-4066-4173-b8a3-2e4ba397d56c (1).jfif", "img2/mdkuamitn.jfif", 
+      "img2/036c77fa-e839-4abe-92e9-e5250084e2d4.jfif", "img2/a05e0844-0f89-440b-b68d-39160a40007f.jfif", "img2/uneg.jpg", 
+      "img2/42eb54dd-39fb-4408-aa6c-0a688f9cf0a6.jfif", "img2/b2b5cedf-137f-4a83-8c12-968ece02a005.jfif", "img2/zaraa.jpg.jpg", 
+      "img2/236bd0ab-2770-4821-bde4-3391f23afe24.jfif", "img2/b6fd85fc-e27b-4b30-a332-ea9acfdd4ed6.jfif", "img2/527227417_744413851654801_3599269620441223407_n.jpg.jpg",
+      "img2/398ab3bb-17b4-4792-9dbb-15999eb1fde5.jfif", "img2/bd2a51d8-fd32-4444-a155-ab8a90389ae5 (1).jfif", "img2/b6cbe5a0-089a-45d3-b203-c7a348229d3b.jfif",
+     "images/animal37img2/591b2de2-138d-46cc-b352-404f0ac6993b.jfif.jpg", "img2/burgd.jfif", "images/animal39.jpg", "img2/IMG_7665.jpeg",
+      "img2/34837c22-930b-4bb6-8816-cbdc599f7ef3.jfif", "", "images/animal43img2/e050cb91-d17a-4168-951a-e72743f71897.jfif.jpg", "img2/tarvaga.jpg",
+      "img2/0138724f-7702-429c-9d33-3a8359b7f49d.jfif", "img2/ef63b8f7-6681-41f5-85f7-232dc85fbdc5.jfif", "img2/sinin.jfif",
+    ];
+
+    let gridSize = 4;
+    let firstCard, secondCard;
+    let lockBoard = false;
+    let matches = 0;
+
+    function startGame(size) {
+      gridSize = size;
+      const board = document.getElementById('board');
+      board.innerHTML = '';
+      board.style.gridTemplateColumns = `repeat(${size}, auto)`;
+      const totalCards = size * size;
+      let gameAnimals = animals.slice(0, totalCards / 2);
+      gameAnimals = [...gameAnimals, ...gameAnimals]
+        .sort(() => Math.random() - 0.5);
+
+      matches = 0;
+      document.getElementById('message').textContent = '';
+      document.getElementById('restartBtn').disabled = false;
+
+      gameAnimals.forEach(animal => {
+        const card = document.createElement('div');
+        card.classList.add('card');
+
+        // Дотор нь 2 талтай элемент үүсгэх
+        const cardInner = document.createElement('div');
+        cardInner.classList.add('card-inner');
+
+        // Урд тал (нуусан тал)
+        const cardFront = document.createElement('div');
+        cardFront.classList.add('card-front');
+        cardFront.textContent = "❓";
+
+        // Ар тал (зураг)
+        const cardBack = document.createElement('div');
+        cardBack.classList.add('card-back');
+        const img = document.createElement('img');
+        img.src = animal;
+        img.alt = "Амьтан";
+        cardBack.appendChild(img);
+
+        cardInner.appendChild(cardFront);
+        cardInner.appendChild(cardBack);
+        card.appendChild(cardInner);
+
+        card.addEventListener('click', flipCard);
+        board.appendChild(card);
+      });
+    }
+
+    function flipCard() {
+      if (lockBoard || this.classList.contains('flipped')) return;
+      this.classList.add('flipped');
+
+      if (!firstCard) {
+        firstCard = this;
+        return;
+      }
+
+      secondCard = this;
+      lockBoard = true;
+
+      if (firstCard.querySelector('img').src === secondCard.querySelector('img').src) {
+        matches += 1;
+        resetTurn();
+        if (matches === (gridSize * gridSize) / 2) {
+          document.getElementById('message').textContent = 'Баяр хүргэе! Та бүх хосыг оллоо!';
+        }
+      } else {
+        setTimeout(() => {
+          firstCard.classList.remove('flipped');
+          secondCard.classList.remove('flipped');
+          resetTurn();
+        }, 800);
+      }
+    }
+
+    function resetTurn() {
+      [firstCard, secondCard] = [null, null];
+      lockBoard = false;
+    }
+
+    document.querySelectorAll('.controls button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        startGame(parseInt(btn.dataset.grid));
+      });
+    });
+
+    document.getElementById('restartBtn').addEventListener('click', () => {
+      startGame(gridSize);
+    });
+
+    document.getElementById('newGameBtn').addEventListener('click', () => {
+      startGame(gridSize);
+    });
+
+    startGame(gridSize);
+  </script>
+</body>
+</html>

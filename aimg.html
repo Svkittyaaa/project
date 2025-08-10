@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Аймгийн Төв Таах Тоглоом</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background-image: url('image/ai-generated-9709357_1920.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 50px;
+    user-select: none;
+    position: relative;
+    color: white;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.3), rgba(0,0,0,0.6));
+    background-size: 300% 300%;
+    animation: moveGradient 10s ease-in-out infinite;
+    z-index: 0;
+  }
+
+  @keyframes moveGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  h1, label, #timer, #question, #result, .home-link, select, button {
+    position: relative;
+    z-index: 1;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.85);
+  }
+
+  a.home-link {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    margin: 0;
+    text-decoration: none;
+    font-weight: 600;
+    color: #72b5ff;
+    font-size: 1.1em;
+    transition: color 0.3s ease;
+    z-index: 2;
+  }
+  a.home-link:hover {
+    color: #ffdf5d;
+  }
+
+  h1 {
+    font-size: 2.8em;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  label {
+    font-size: 1.15em;
+  }
+  select {
+    font-size: 1em;
+    padding: 7px 14px;
+    border-radius: 12px;
+    border: 2px solid #fff;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+    background: rgba(255,255,255,0.2);
+    color: white;
+  }
+  select:hover, select:focus {
+    border-color: #ffdf5d;
+    outline: none;
+    background: rgba(255,255,255,0.35);
+  }
+
+  #timer {
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-top: 20px;
+    min-height: 32px;
+    letter-spacing: 1px;
+  }
+  #question {
+    font-size: 1.8em;
+    margin: 30px 0 25px;
+  }
+  #options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    max-width: 650px;
+    margin: 0 auto 25px;
+  }
+  button.option {
+    background-color: rgba(255,255,255,0.85);
+    border: 2px solid #4098d7;
+    border-radius: 16px;
+    padding: 14px 28px;
+    font-size: 1.25em;
+    font-weight: 600;
+    color: #014f86;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1 1 140px;
+    max-width: 180px;
+    box-shadow: 0 4px 12px rgba(64,152,215,0.4);
+  }
+  button.option:hover:not(:disabled) {
+    background-color: #72b5ff;
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(114,181,255,0.7);
+    transform: translateY(-3px);
+  }
+  button.option:disabled {
+    cursor: default;
+    opacity: 0.65;
+    box-shadow: none;
+  }
+  #result {
+    font-size: 1.45em;
+    font-weight: 700;
+    min-height: 36px;
+    margin-bottom: 20px;
+    transition: color 0.4s ease;
+  }
+  button#startBtn, button#next {
+    margin-top: 30px;
+    font-size: 1.3em;
+    padding: 14px 40px;
+    border: none;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    z-index: 1;
+  }
+  button#startBtn {
+    background: #0077b6;
+    color: white;
+  }
+  button#startBtn:hover {
+    background: #023e8a;
+    transform: scale(1.05);
+  }
+  button#next {
+    background: #00b4d8;
+    color: white;
+    display: none;
+  }
+  button#next:hover {
+    background: #0096c7;
+    transform: scale(1.05);
+  }
+  button.option.correct {
+    background-color: #38a169 !important;
+    color: white !important;
+    box-shadow: 0 0 15px #38a169aa !important;
+    transform: scale(1.05);
+  }
+  button.option.wrong {
+    background-color: #e53e3e !important;
+    color: white !important;
+    box-shadow: 0 0 15px #e53e3eaa !important;
+    transform: scale(1.05);
+  }
+  button.option.disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  @media (max-width: 480px) {
+    #options {
+      flex-direction: column;
+      max-width: 100%;
+    }
+    button.option {
+      max-width: 100%;
+      flex-basis: auto;
+    }
+    h1 {
+      font-size: 2em;
+    }
+    #question {
+      font-size: 1.4em;
+    }
+    #timer, #result {
+      font-size: 1.2em;
+    }
+    button#startBtn, button#next {
+      font-size: 1.1em;
+      padding: 12px 30px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<a href="tusulm.html" class="home-link" aria-label="Буцах">← Буцах</a>
+
+<h1>... аль аймгийн төв вэ?</h1>
+
+<label for="timeSelect">Хугацаа сонгох:
+  <select id="timeSelect" aria-label="Хугацаа сонгох">
+    <option value="5">5 секунд</option>
+    <option value="10">10 секунд</option>
+    <option value="15" selected>15 секунд</option>
+    <option value="20">20 секунд</option>
+    <option value="30">30 секунд</option>
+    <option value="60">60 секунд</option>
+  </select>
+</label>
+
+<button id="startBtn">Тоглоом эхлүүлэх</button>
+
+<div id="timer"></div>
+<div id="question"></div>
+<div id="options"></div>
+<div id="result"></div>
+
+<button id="next">Дараах асуулт</button>
+
+<script>
+  const data = [
+      { center: "Арвайхээр", aimag: "Өвөрхангай" },
+  { center: "Бат-Өлзий", aimag: "Өвөрхангай" },
+  { center: "Гучин-Ус", aimag: "Өвөрхангай" },
+  { center: "Зүүнбаян-Улаан", aimag: "Өвөрхангай" },
+  { center: "Нарийнтээл", aimag: "Өвөрхангай" },
+  { center: "Өлзийт", aimag: "Өвөрхангай" },
+  { center: "Сант", aimag: "Өвөрхангай" },
+  { center: "Хархорин", aimag: "Өвөрхангай" },
+  { center: "Хужирт", aimag: "Өвөрхангай" },
+    { center: "Сүхбаатар", aimag: "Сүхбаатар" },
+  { center: "Баруун-Урт", aimag: "Сүхбаатар" },
+  { center: "Дарьганга", aimag: "Сүхбаатар" },
+  { center: "Мөнххаан", aimag: "Сүхбаатар" },
+  { center: "Онгон", aimag: "Сүхбаатар" },
+  { center: "Түмэнцогт", aimag: "Сүхбаатар" },
+  { center: "Эрдэнэцагаан", aimag: "Сүхбаатар" },
+    { center: "Алтанбулаг", aimag: "Сэлэнгэ" },
+  { center: "Мандал", aimag: "Сэлэнгэ" },
+  { center: "Орхон", aimag: "Сэлэнгэ" },
+  { center: "Шаамар", aimag: "Сэлэнгэ" },
+  { center: "Хушаат", aimag: "Сэлэнгэ" },
+  { center: "Сүхбаатар", aimag: "Сэлэнгэ" },
+  { center: "Түшиг", aimag: "Сэлэнгэ" },
+  { center: "Хүдэр", aimag: "Сэлэнгэ" },
+  { center: "Баянгол", aimag: "Сэлэнгэ" },
+    { center: "Мөрөн", aimag: "Хөвсгөл" },
+  { center: "Арбулаг", aimag: "Хөвсгөл" },
+  { center: "Баянзүрх", aimag: "Хөвсгөл" },
+  { center: "Галт", aimag: "Хөвсгөл" },
+  { center: "Их-Уул", aimag: "Хөвсгөл" },
+  { center: "Жаргалант", aimag: "Хөвсгөл" },
+  { center: "Чандмань-Өндөр", aimag: "Хөвсгөл" },
+  { center: "Рашаант", aimag: "Хөвсгөл" },
+  { center: "Тариалан", aimag: "Хөвсгөл" },
+  { center: "Тосонцэнгэл", aimag: "Хөвсгөл" },
+  { center: "Улаан-Уул", aimag: "Хөвсгөл" },
+  { center: "Ханх", aimag: "Хөвсгөл" },
+  { center: "Хатгал", aimag: "Хөвсгөл" },
+  { center: "Түнэл", aimag: "Хөвсгөл" },
+
+    { center: "Алтай", aimag: "Говь-Алтай" },
+  { center: "Баян-Уул", aimag: "Говь-Алтай" },
+  { center: "Бигэр", aimag: "Говь-Алтай" },
+  { center: "Бугат", aimag: "Говь-Алтай" },
+  { center: "Дарви", aimag: "Говь-Алтай" },
+  { center: "Дэлгэр", aimag: "Говь-Алтай" },
+  { center: "Эрдэнэ", aimag: "Говь-Алтай" },
+  { center: "Жаргалан", aimag: "Говь-Алтай" },
+  { center: "Тайшир", aimag: "Говь-Алтай" },
+  { center: "Тонхил", aimag: "Говь-Алтай" },
+  { center: "Төгрөг", aimag: "Говь-Алтай" },
+  { center: "Халиун", aimag: "Говь-Алтай" },
+  { center: "Хөхморьт", aimag: "Говь-Алтай" },
+  { center: "Цогт", aimag: "Говь-Алтай" },
+  { center: "Цээл", aimag: "Говь-Алтай" },
+  { center: "Чандмань", aimag: "Говь-Алтай" },
+  { center: "Шарга", aimag: "Говь-Алтай" },
+ { center: "Улаангом", aimag: "Увс" },
+  { center: "Баруунтуруун", aimag: "Увс" },
+  { center: "Давст", aimag: "Увс" },
+  { center: "Зүүнхангай", aimag: "Увс" },
+  { center: "Наранбулаг", aimag: "Увс" },
+  { center: "Өндөрхангай", aimag: "Увс" },
+  { center: "Өмнөговь", aimag: "Увс" },
+  { center: "Тэс", aimag: "Увс" },
+  { center: "Хяргас", aimag: "Увс" },
+  { center: "Ховд", aimag: "Увс" },
+  { center: "Булган", aimag: "Булган" },
+  { center: "Баяннуур", aimag: "Булган" },
+  { center: "Бугат", aimag: "Булган" },
+  { center: "Бүрэгхангай", aimag: "Булган" },
+  { center: "Гурванбулаг", aimag: "Булган" },
+  { center: "Дашинчилэн", aimag: "Булган" },
+  { center: "Могод", aimag: "Булган" },
+  { center: "Орхон", aimag: "Булган" },
+  { center: "Рашаант", aimag: "Булган" },
+  { center: "Сайхан", aimag: "Булган" },
+  { center: "Сэлэнгэ", aimag: "Булган" },
+  { center: "Тэшиг", aimag: "Булган" },
+  { center: "Хангал", aimag: "Булган" },
+  { center: "Хишиг-Өндөр", aimag: "Булган" },
+  { center: "Хутаг-Өндөр", aimag: "Булган" },
+  { center: "Улиастай", aimag: "Завхан" },
+  { center: "Алдархаан", aimag: "Завхан" },
+  { center: "Асгат", aimag: "Завхан" },
+  { center: "Баянхайрхан", aimag: "Завхан" },
+  { center: "Идэр", aimag: "Завхан" },
+  { center: "Ургамал", aimag: "Завхан" },
+  { center: "Нөмрөг", aimag: "Завхан" },
+  { center: "Тэлмэн", aimag: "Завхан" },
+  { center: "Тэс", aimag: "Завхан" },
+  { center: "Шилүүстэй", aimag: "Завхан" },
+{ center: "Чойбалсан", aimag: "Дорнод" },
+  { center: "Баяндун", aimag: "Дорнод" },
+  { center: "Булган", aimag: "Дорнод" },
+  { center: "Гурванзагал", aimag: "Дорнод" },
+  { center: "Хөлөнбуйр", aimag: "Дорнод" },
+  { center: "Матад", aimag: "Дорнод" },
+  { center: "Сэргэлэн", aimag: "Дорнод" },
+  { center: "Халхгол", aimag: "Дорнод" },    
+  { center: "Айраг", aimag: "Дорноговь" },
+  { center: "Өргөн", aimag: "Дорноговь" },
+    { center: "Чойр", aimag: "Говьсүмбэр" },
+  { center: "Баянтал", aimag: "Говьсүмбэр" },
+  { center: "Шивээговь", aimag: "Говьсүмбэр" },
+   { center: "Мандалговь", aimag: "Дундговь" },
+  { center: "Адаацаг", aimag: "Дундговь" },
+  { center: "Баянжаргалан", aimag: "Дундговь" },
+  { center: "Гурвансайхан", aimag: "Дундговь" },
+  { center: "Луус", aimag: "Дундговь" },
+  { center: "Өлзийт", aimag: "Дундговь" },
+  { center: "Сайхан-Овоо", aimag: "Дундговь" },
+  { center: "Хулд", aimag: "Дундговь" },
+  { center: "Дэрэн", aimag: "Дундговь" },
+{ center: "Хонгор", aimag: "Дархан-Уул" },
+  { center: "Орхон", aimag: "Дархан-Уул" },
+  { center: "Шарынгол", aimag: "Дархан-Уул" },
+  { center: "Жаргалант", aimag: "Орхон" },   
+  { center: "Баянлиг", aimag: "Баянхонгор" },
+  { center: "Богд", aimag: "Баянхонгор" },
+  { center: "Бууцагаан", aimag: "Баянхонгор" },
+  { center: "Галуут", aimag: "Баянхонгор" },
+  { center: "Баянбулаг", aimag: "Баянхонгор" },
+  { center: "Баянговь", aimag: "Баянхонгор" },
+  { center: "Жинст", aimag: "Баянхонгор" },
+  { center: "Заг", aimag: "Баянхонгор" },
+  { center: "Өлзийт", aimag: "Баянхонгор" },
+  { center: "Шинэжинст", aimag: "Баянхонгор" },
+  { center: "Бөмбөгөр", aimag: "Баянхонгор" },
+  { center: "Баацагаан", aimag: "Баянхонгор" },
+  { center: "Хүрээмарал", aimag: "Баянхонгор" },
+
+  { center: "Булган", aimag: "Архангай" },
+  { center: "Жаргалант", aimag: "Архангай" },
+  { center: "Ихтамир", aimag: "Архангай" },
+  { center: "Батцэнгэл", aimag: "Архангай" },
+  { center: "Цахир", aimag: "Архангай" },
+  { center: "Хашаат", aimag: "Архангай" },
+  { center: "Хангай", aimag: "Архангай" },
+  { center: "Хотонт", aimag: "Архангай" },
+  { center: "Цэнхэр", aimag: "Архангай" },
+  { center: "Тариат", aimag: "Архангай" },
+  { center: "Төвшрүүлэх", aimag: "Архангай" },
+  { center: "Өндөр-Улаан", aimag: "Архангай" },
+  { center: "Өлзийт", aimag: "Архангай" },
+  { center: "Өгийнуур", aimag: "Архангай" },
+     { center: "Баяндалай", aimag: "Өмнөговь" },
+  { center: "Булган", aimag: "Өмнөговь" },
+  { center: "Гурвантэс", aimag: "Өмнөговь" },
+  { center: "Мандал-Овоо", aimag: "Өмнөговь" },
+  { center: "Хүрмэн", aimag: "Өмнөговь" },
+  { center: "Цогт-Овоо", aimag: "Өмнөговь" },
+    { center: "Өмнөдэлгэр", aimag: "Хэнтий" },
+  { center: "Биндэр", aimag: "Хэнтий" },
+  { center: "Дархан", aimag: "Хэнтий" },
+  { center: "Дэлгэрхаан", aimag: "Хэнтий" },
+  { center: "Норовлин", aimag: "Хэнтий" },
+  { center: "Баян-Адрага", aimag: "Хэнтий" },
+  { center: "Галшар", aimag: "Хэнтий" },
+  { center: "Цэнхэрмандал", aimag: "Хэнтий" },
+
+    { center: "Дэлүүн", aimag: "Баян-Өлгий" },
+    { center: "Сагсай", aimag: "Баян-Өлгий" },
+  { center: "Аргалант", aimag: "Төв" },
+  { center: "Баянцогт", aimag: "Төв" },
+  { center: "Баянжаргалан", aimag: "Төв" },
+  { center: "Борнуур", aimag: "Төв" },
+  { center: "Бүрэн", aimag: "Төв" },
+  { center: "Дэлгэрхаан", aimag: "Төв" },
+  { center: "Заамар", aimag: "Төв" },
+  { center: "Лүн", aimag: "Төв" },
+  { center: "Сүмбэр", aimag: "Төв" },
+  { center: "Сэргэлэн", aimag: "Төв" },
+  { center: "Угтаалцайдам", aimag: "Төв" },
+  { center: "Алтай", aimag: "Ховд" },
+  { center: "Буянт", aimag: "Ховд" },
+  { center: "Булган", aimag: "Ховд" },
+  { center: "Дөргөн", aimag: "Ховд" },
+  { center: "Мөнххайрхан", aimag: "Ховд" },
+  { center: "Мөст", aimag: "Ховд" },
+  { center: "Үенч", aimag: "Ховд" },
+  { center: "Цэцэг", aimag: "Ховд" },
+  { center: "Чандмань", aimag: "Ховд" },
+  { center: "Дэлгэрэх", aimag: "Дорноговь" },
+  { center: "Иххэт", aimag: "Дорноговь" },
+  { center: "Хатанбулаг", aimag: "Дорноговь" },
+  { center: "Хөвсгөл", aimag: "Дорноговь" },
+  { center: "Өргөн", aimag: "Дорноговь" },
+    
+  ];
+
+  let currentQuestion = null;
+  let usedIndices = [];
+  let timerId = null;
+  let timeLeft = 0;
+
+  const startBtn = document.getElementById("startBtn");
+  const nextBtn = document.getElementById("next");
+  const timerDiv = document.getElementById("timer");
+  const questionDiv = document.getElementById("question");
+  const optionsDiv = document.getElementById("options");
+  const resultDiv = document.getElementById("result");
+  const timeSelect = document.getElementById("timeSelect");
+
+  startBtn.addEventListener("click", startGame);
+  nextBtn.addEventListener("click", nextQuestion);
+
+  function startGame() {
+    usedIndices = [];
+    startBtn.style.display = "none";
+    nextBtn.style.display = "none";
+    resultDiv.textContent = "";
+    questionDiv.textContent = "";
+    optionsDiv.innerHTML = "";
+    timerDiv.textContent = "";
+    nextQuestion();
+  }
+
+  function nextQuestion() {
+    clearInterval(timerId);
+    resultDiv.textContent = "";
+    nextBtn.style.display = "none";
+
+    if (usedIndices.length >= data.length) {
+      questionDiv.textContent = "🎉 Бүх асуултад хариуллаа!";
+      optionsDiv.innerHTML = "";
+      timerDiv.textContent = "";
+      startBtn.style.display = "inline-block";
+      return;
+    }
+
+    let index;
+    do {
+      index = Math.floor(Math.random() * data.length);
+    } while (usedIndices.includes(index));
+    usedIndices.push(index);
+
+    currentQuestion = data[index];
+    questionDiv.innerHTML = `Төв: <strong>${currentQuestion.center}</strong> сум аль аймагт багтдаг вэ?`;
+
+    const choices = shuffle([currentQuestion.aimag, ...getRandomAimags(currentQuestion.aimag)]);
+    optionsDiv.innerHTML = "";
+
+    choices.forEach(choice => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option";
+      btn.textContent = choice;
+      btn.onclick = () => selectAnswer(btn, choice);
+      optionsDiv.appendChild(btn);
+    });
+
+    startTimer();
+  }
+
+  function shuffle(array) {
+    let arr = array.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function getRandomAimags(correct) {
+    const uniqueAimags = [...new Set(data.map(d => d.aimag))];
+    const filtered = uniqueAimags.filter(a => a !== correct);
+    return shuffle(filtered).slice(0, 3);
+  }
+
+  function selectAnswer(button, selected) {
+    clearInterval(timerId);
+    disableOptions();
+
+    if (selected === currentQuestion.aimag) {
+      resultDiv.textContent = "Зөв хариулт!";
+      button.classList.add("correct");
+    } else {
+      resultDiv.innerHTML = `Буруу! Зөв нь: <strong>${currentQuestion.aimag}</strong>`;
+      button.classList.add("wrong");
+      Array.from(optionsDiv.children).forEach(btn => {
+        if (btn.textContent === currentQuestion.aimag) {
+          btn.classList.add("correct");
+        }
+      });
+    }
+    nextBtn.style.display = "inline-block";
+  }
+
+  function disableOptions() {
+    Array.from(optionsDiv.children).forEach(btn => {
+      btn.disabled = true;
+      btn.classList.add("disabled");
+    });
+  }
+
+  function startTimer() {
+    timeLeft = parseInt(timeSelect.value, 10);
+    timerDiv.textContent = `Үлдсэн хугацаа: ${timeLeft} сек`;
+
+    timerId = setInterval(() => {
+      timeLeft--;
+      if (timeLeft > 0) {
+        timerDiv.textContent = `Үлдсэн хугацаа: ${timeLeft} сек`;
+      } else {
+        clearInterval(timerId);
+        timerDiv.textContent = "Хугацаа дууслаа!";
+        disableOptions();
+        resultDiv.innerHTML = `Хоцорлоо. Зөв хариулт: <strong>${currentQuestion.aimag}</strong>`;
+        Array.from(optionsDiv.children).forEach(btn => {
+          if (btn.textContent === currentQuestion.aimag) {
+            btn.classList.add("correct");
+          }
+        });
+        nextBtn.style.display = "inline-block";
+      }
+    }, 1000);
+  }
+</script>
+
+</body>
+</html>

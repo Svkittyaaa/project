@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Сайн Үйлсийн Мисс</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-image: url('image/ai-generated-9709357_1920.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: white;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 50px;
+      user-select: none;
+      text-shadow: 0 0 4px rgba(0,0,0,0.7);
+    }
+
+    #homeBtn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1000;
+      background-color: rgba(0,0,0,0.5);
+      color: white;
+      padding: 10px 22px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 0 10px rgba(255,255,255,0.7);
+      user-select: none;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    #homeBtn:hover {
+      background-color: rgba(0,0,0,0.8);
+      color: #ff79a9;
+    }
+
+    h1 {
+      background: linear-gradient(135deg, #7ec8e3, #b3d4fc);
+      color: #03314b;
+      padding: 28px 40px;
+      margin: 60px 0 10px 0;
+      font-size: 44px;
+      border-radius: 32px;
+      box-shadow: 0 8px 20px rgba(125, 188, 221, 0.7);
+      user-select: none;
+      max-width: 600px;
+      width: 90%;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-shadow: 2px 2px 6px rgba(255, 255, 255, 0.75);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    p.subtitle {
+      margin-top: 10px;
+      font-size: 20px;
+      font-weight: 600;
+      text-shadow: 0 0 5px rgba(0,0,0,0.6);
+      max-width: 600px;
+      width: 90%;
+      user-select: none;
+      color: #ffe;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 500px;
+      margin: 35px auto 0 auto;
+      padding: 0 20px;
+      width: 90%;
+    }
+
+    .choice-btn {
+      background-color: rgba(255, 255, 255, 0.15);
+      border: 2px solid #ff6f61;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 21px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: 
+        background-color 0.3s ease, 
+        border-color 0.3s ease, 
+        transform 0.25s ease,
+        box-shadow 0.3s ease;
+      user-select: none;
+      box-shadow: 0 0 8px rgba(255, 111, 97, 0.4);
+    }
+
+    .choice-btn:hover,
+    .choice-btn:focus {
+      background-color: #ff6f61;
+      border-color: #ff947d;
+      transform: scale(1.05);
+      box-shadow: 0 0 16px #ff6f61;
+      outline: none;
+      color: white;
+    }
+
+    .result, .score {
+      margin-top: 28px;
+      font-size: 23px;
+      font-weight: 700;
+      max-width: 600px;
+      width: 90%;
+      user-select: none;
+      text-shadow: 0 0 10px rgba(0,0,0,0.85);
+      color: #e0e8ff;
+      background-color: rgba(0, 0, 50, 0.35);
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(79, 172, 254, 0.7);
+      box-shadow: inset 0 0 12px rgba(79, 172, 254, 0.25);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .level {
+      margin-top: 32px;
+      font-size: 26px;
+      font-weight: 900;
+      max-width: 600px;
+      width: 90%;
+      user-select: none;
+      color: #d47a00;
+      text-shadow:
+        0 0 8px #ffb347,
+        0 0 12px #ffa500cc;
+      background: linear-gradient(90deg, #fff2cc, #ffd27f);
+      border-radius: 24px;
+      padding: 18px 22px;
+      border: 2px solid #ffae00;
+      box-shadow:
+        0 0 15px #ffae0088,
+        inset 0 0 12px #ffb34755;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    textarea {
+      margin-top: 24px;
+      width: 90%;
+      max-width: 600px;
+      height: 110px;
+      padding: 14px 16px;
+      font-size: 18px;
+      border-radius: 14px;
+      border: none;
+      outline: none;
+      resize: vertical;
+      box-shadow: 0 0 12px rgba(0,0,0,0.3);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      color: #111;
+    }
+
+    textarea::placeholder {
+      color: #555;
+    }
+
+    button.log {
+      margin-top: 18px;
+      padding: 12px 32px;
+      border-radius: 18px;
+      background: #4caf50;
+      color: white;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: 0 5px 12px rgba(76, 175, 80, 0.7);
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+
+    button.log:hover,
+    button.log:focus {
+      background: #388e3c;
+      outline: none;
+      box-shadow: 0 0 20px #4caf50;
+    }
+
+    .log-area {
+      white-space: pre-wrap;
+      text-align: left;
+      max-width: 700px;
+      margin: 35px auto 0 auto;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      color: #222;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      user-select: text;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    .certificate {
+      display: none;
+      max-width: 600px;
+      margin: 40px auto 0 auto;
+      background: #fffaf3;
+      border: 2px dashed #f39c12;
+      border-radius: 20px;
+      padding: 28px 30px;
+      box-shadow: 0 0 25px #ffecb3;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: #b35e00;
+      user-select: none;
+      animation: fadeIn 1s ease-in-out;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 32px;
+      }
+      .choice-btn {
+        font-size: 18px;
+        padding: 12px;
+      }
+      textarea {
+        font-size: 16px;
+      }
+      .result,
+      .score,
+      .level {
+        font-size: 18px;
+      }
+      .certificate {
+        font-size: 18px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="tusulm.html" id="homeBtn" title="Эхлэл рүү буцах">← Буцах</a>
+
+  <h1>Сайхан сэтгэлт хүүхдүүд</h1>
+  <p class="subtitle">Сайн үйл хийж, цол хүртээрэй!</p>
+
+  <div class="choices">
+    <button class="choice-btn" onclick="choose('Хичээлээ хийх')">Хичээлээ хийх</button>
+    <button class="choice-btn" onclick="choose('Ээждээ туслах')">Ээждээ туслах</button>
+    <button class="choice-btn" onclick="choose('Ном унших')">Ном унших</button>
+    <button class="choice-btn" onclick="choose('Хог ангилах')">Хог ангилах</button>
+    <button class="choice-btn" onclick="choose('Сайн үйл бэлэглэх')">Сайн үйл бэлэглэх</button>
+    <button class="choice-btn" onclick="choose('Гэрээ цэвэрлэх')">Гэрээ цэвэрлэх</button>
+  </div>
+
+  <div class="result" id="resultText">Аль нэг сайн үйлийг сонгоорой</div>
+  <div class="score" id="scoreText">Оноо: 0</div>
+  <div class="level" id="levelText">Цол: 0 - Оноо олгоогүй</div>
+
+  <textarea id="note" placeholder="Та энэ сайн үйлийг яаж хийсэн бэ?"></textarea><br />
+  <button class="log" onclick="logGoodDeed()">Би хийсэн!</button>
+  <button class="log" onclick="showLog()">Миний хийсэн үйлс</button>
+
+  <div class="log-area" id="logArea" style="display:none;"></div>
+
+  <div class="certificate" id="certificateArea"></div>
+
+  <script>
+    const deeds = [
+      "Хичээлээ хийх",
+      "Ээждээ туслах",
+      "Ном унших",
+      "Хог ангилах",
+      "Сайн үйл бэлэглэх",
+      "Гэрээ цэвэрлэх"
+    ];
+
+    let score = localStorage.getItem("score") ? parseInt(localStorage.getItem("score")) : 0;
+    let selectedDeed = "";
+    const praises = [
+      "Маш сайн байна!",
+      "Чи үнэхээр мундаг байна!",
+      "Чамаар бахархаж байна!",
+      "Баяр хүргэе, чи их сайн хүүхэд юм аа!",
+      "Бусдад сайн нөлөө үзүүлж чадлаа!",
+      "Супер! Амжилт үргэлж хамт!",
+      "Чи жинхэнэ үлгэр дуурайлал байна!",
+      "Сайхан сэтгэлтэй хүүхэд!"
+    ];
+
+    function choose(deed) {
+      selectedDeed = deed;
+      document.getElementById("resultText").innerText = `Та "${deed}" хийхээр сонголоо. Жинхэнээсээ хийвэл доорх товчийг дарна уу.`;
+    }
+
+    function logGoodDeed() {
+      if (!selectedDeed) {
+        alert("Та эхлээд сайн үйлийг сонгоно уу.");
+        return;
+      }
+
+      const note = document.getElementById("note").value.trim();
+      if (note === "") {
+        alert("Та хийсэн байдлаа тайлбарлана уу.");
+        return;
+      }
+
+      const today = new Date().toLocaleDateString();
+      const logEntry = `${today} - ${selectedDeed}\nТайлбар: ${note}\n\n`;
+
+      let log = localStorage.getItem("goodDeedsLog") || "";
+      log += logEntry;
+      localStorage.setItem("goodDeedsLog", log);
+
+      score += 1;
+      localStorage.setItem("score", score);
+
+      const randomPraise = praises[Math.floor(Math.random() * praises.length)];
+      const rank = getRank(score);
+
+      document.getElementById("resultText").innerText = randomPraise;
+      document.getElementById("note").value = "";
+
+      chooseNextRandom(selectedDeed);
+
+      updateUI();
+      showCertificate(rank);
+    }
+
+    function updateUI() {
+      document.getElementById("scoreText").innerText = `Оноо: ${score}`;
+      const rank = getRank(score);
+      document.getElementById("levelText").innerText = `Цол: ${rank.level} - ${rank.title}`;
+    }
+
+    function getRank(score) {
+      if (score >= 20) return { level: 5, title: " Хамгийн шилдэг нь" };
+      if (score >= 15) return { level: 4, title: " Үлгэр дуурайлал" };
+      if (score >= 10) return { level: 3, title: " Хичээлгүй туслагч" };
+      if (score >= 5) return { level: 2, title: " Сайн найз, мундаг хүүхэд" };
+      if (score >= 1) return { level: 1, title: " Сайхан сэтгэлт хүүхэд" };
+      return { level: 0, title: "Оноо олгоогүй" };
+    }
+
+    function showLog() {
+      const log = localStorage.getItem("goodDeedsLog") || "Одоогоор тэмдэглэл алга.";
+      const logArea = document.getElementById("logArea");
+      logArea.style.display = "block";
+      logArea.innerText = log;
+    }
+
+    function chooseNextRandom(previousDeed) {
+      let nextDeed = previousDeed;
+      while (nextDeed === previousDeed) {
+        nextDeed = deeds[Math.floor(Math.random() * deeds.length)];
+      }
+      selectedDeed = nextDeed;
+      document.getElementById("resultText").innerText = `Одоо "${nextDeed}" хийхээр сонгогдлоо.`;
+    }
+
+    function showCertificate(rank) {
+      const certificateArea = document.getElementById("certificateArea");
+
+      if (rank.level > 0) {
+        certificateArea.style.display = "block";
+        certificateArea.innerHTML = `
+          Таны цол: <strong>${rank.title}</strong> <br />
+          Одоо та сайн үйлээ үргэлжлүүлэн хийхэд бэлэн байна!
+        `;
+      } else {
+        certificateArea.style.display = "none";
+        certificateArea.innerHTML = "";
+      }
+    }
+
+    window.onload = () => {
+      if (!selectedDeed) {
+        chooseNextRandom("");
+      }
+      updateUI();
+    };
+  </script>
+</body>
+</html>
